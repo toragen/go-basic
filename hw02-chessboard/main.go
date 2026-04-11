@@ -6,8 +6,17 @@ import (
 )
 
 func main() {
-	const size int = 8                // chessboard size
 	var first, second strings.Builder // needed lines
+	var size int                      // chessboard size
+
+	fmt.Println("Enter the desired size for a chessboard:")
+
+	_, err := fmt.Scanf("%d", &size)
+
+	if err != nil {
+		fmt.Println("Entered input is invalid:", err)
+		return
+	}
 
 	for range size / 2 {
 		first.WriteRune('#')
